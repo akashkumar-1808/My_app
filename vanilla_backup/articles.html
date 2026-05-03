@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles — Inspira</title>
+  <meta name="description"
+    content="Browse 500+ in-depth articles on Data Structures, Algorithms, System Design, and more.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">I</div><span>Inspira</span>
+      </a>
+      <div class="navbar-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="articles.html" class="active">Articles</a>
+        <a href="practice.html">Practice</a>
+        <a href="editor.html">Compiler</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="navbar-actions">
+        <div class="navbar-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" placeholder="Search topics..." id="globalSearch">
+        </div>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-with-sidebar">
+    <aside class="sidebar" id="categorySidebar">
+      <!-- Rendered by JS -->
+    </aside>
+    <main style="padding: var(--space-xl); overflow-y: auto;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xl); flex-wrap:wrap; gap:16px;">
+        <div>
+          <h1 style="font-family:var(--font-display); font-size:var(--text-3xl); font-weight:800;">Articles</h1>
+          <p style="color:var(--text-secondary); margin-top:4px;">Browse our comprehensive library of tutorials and
+            guides</p>
+        </div>
+        <div class="navbar-search" style="width:300px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" placeholder="Search articles..." id="articleSearch" style="width:100%;">
+        </div>
+      </div>
+
+      <!-- Ad Slot -->
+      <div class="ad-slot" style="margin-bottom:var(--space-xl);">
+        📢 Ad Space — Integrate Google AdSense here
+      </div>
+
+      <div class="topics-grid" id="articlesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

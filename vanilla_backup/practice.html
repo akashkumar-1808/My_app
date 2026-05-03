@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Problems — Inspira</title>
+  <meta name="description" content="Solve 1,200+ coding problems from Easy to Hard. Track your progress and master every pattern.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .practice-header { padding: var(--space-2xl) 0; border-bottom: 1px solid var(--border-color); margin-top: 64px; background: var(--bg-secondary); }
+    .practice-stats { display: flex; gap: var(--space-xl); margin-top: var(--space-lg); }
+    .practice-stat-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: var(--space-md) var(--space-lg); text-align: center; }
+    .practice-stat-box .val { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; }
+    .practice-stat-box .lbl { font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 2px; }
+    .problems-table { width: 100%; border-collapse: collapse; margin-top: var(--space-lg); }
+    .problems-table th { text-align: left; padding: 12px 16px; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 1px; color: var(--text-tertiary); border-bottom: 1px solid var(--border-color); font-weight: 600; }
+    .problems-table td { padding: 14px 16px; border-bottom: 1px solid var(--border-color); font-size: var(--text-sm); }
+    .problems-table tr { transition: background var(--transition-fast); }
+    .problems-table tr:hover { background: var(--bg-card-hover); }
+    .filter-tabs { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); flex-wrap: wrap; }
+    .filter-tab { padding: 6px 16px; border-radius: var(--border-radius-full); font-size: var(--text-sm); font-weight: 500; background: var(--bg-tertiary); color: var(--text-secondary); border: 1px solid transparent; cursor: pointer; transition: all var(--transition-fast); }
+    .filter-tab:hover { color: var(--text-primary); border-color: var(--border-color-hover); }
+    .filter-tab.active { background: rgba(47,141,70,0.15); color: var(--text-accent); border-color: rgba(47,141,70,0.3); }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo"><div class="logo-icon">I</div><span>Inspira</span></a>
+      <div class="navbar-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <a href="practice.html" class="active">Practice</a>
+        <a href="editor.html">Compiler</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="practice-header">
+    <div class="container">
+      <h1 style="font-family:var(--font-display); font-size:var(--text-3xl); font-weight:800;">Practice Problems</h1>
+      <p style="color:var(--text-secondary); margin-top:4px;">Solve curated problems and track your progress</p>
+      <div class="practice-stats">
+        <div class="practice-stat-box">
+          <div class="val" style="color:var(--text-primary);" id="solvedCount">0/0</div>
+          <div class="lbl">Solved</div>
+        </div>
+        <div class="practice-stat-box">
+          <div class="val" style="color:var(--color-easy);">3</div>
+          <div class="lbl">Easy</div>
+        </div>
+        <div class="practice-stat-box">
+          <div class="val" style="color:var(--color-medium);">1</div>
+          <div class="lbl">Medium</div>
+        </div>
+        <div class="practice-stat-box">
+          <div class="val" style="color:var(--color-hard);">0</div>
+          <div class="lbl">Hard</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:var(--space-xl); padding-bottom:var(--space-3xl);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-difficulty="all">All</button>
+        <button class="filter-tab" data-difficulty="easy">🟢 Easy</button>
+        <button class="filter-tab" data-difficulty="medium">🟡 Medium</button>
+        <button class="filter-tab" data-difficulty="hard">🔴 Hard</button>
+      </div>
+      <div class="navbar-search" style="width:280px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search problems..." id="problemSearch" style="width:100%;">
+      </div>
+    </div>
+
+    <table class="problems-table">
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Problem</th>
+          <th>Difficulty</th>
+          <th>Category</th>
+          <th>Acceptance</th>
+        </tr>
+      </thead>
+      <tbody id="problemsBody">
+        <!-- Rendered by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 Inspira. All rights reserved.</span>
+        <span>Built with 💚 by Akash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

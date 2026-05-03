@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Inspira</title>
+  <meta name="description" content="Track your learning progress, solved problems, and streaks.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .dash-page { padding-top: 64px; min-height: 100vh; }
+    .dash-header { padding: var(--space-2xl) 0; border-bottom: 1px solid var(--border-color); background: var(--bg-secondary); }
+    .user-info { display: flex; align-items: center; gap: var(--space-lg); }
+    .user-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800; color: white;
+    }
+    .user-name { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; }
+    .user-email { color: var(--text-tertiary); font-size: var(--text-sm); margin-top: 2px; }
+    .heatmap-container { margin-top: var(--space-xl); }
+    .heatmap-grid {
+      display: flex; flex-wrap: wrap; gap: 3px; max-width: 100%;
+    }
+    .heatmap-legend { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--text-tertiary); }
+    .heatmap-legend div { width: 12px; height: 12px; border-radius: 2px; }
+    .dash-content { padding: var(--space-2xl) 0 var(--space-3xl); }
+    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+    .dash-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); padding: var(--space-xl); }
+    .dash-card h3 { font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-lg); display: flex; align-items: center; gap: var(--space-sm); }
+    .donut-chart { width: 160px; height: 160px; margin: 0 auto var(--space-lg); position: relative; }
+    .donut-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .donut-center .big { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; }
+    .donut-center .small { font-size: var(--text-xs); color: var(--text-tertiary); }
+    .difficulty-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+    .difficulty-row:last-child { border-bottom: none; }
+    .difficulty-row .label { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); }
+    .difficulty-row .count { font-family: var(--font-mono); font-weight: 600; font-size: var(--text-sm); }
+    @media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo"><div class="logo-icon">I</div><span>Inspira</span></a>
+      <div class="navbar-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="articles.html">Articles</a>
+        <a href="practice.html">Practice</a>
+        <a href="editor.html">Compiler</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+      </div>
+      <div class="navbar-actions">
+        <button class="btn btn-ghost btn-sm">Sign Out</button>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-page">
+    <!-- Header -->
+    <div class="dash-header">
+      <div class="container">
+        <div class="user-info">
+          <div class="user-avatar">A</div>
+          <div>
+            <div class="user-name">Akash Kumar</div>
+            <div class="user-email">akash@inspira.dev</div>
+            <div style="margin-top:8px;">
+              <span class="badge" style="background:rgba(47,141,70,0.15); color:var(--text-accent);">🔥 12 Day Streak</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="dashboard-grid" style="margin-top:var(--space-xl);">
+          <div class="stat-card">
+            <div class="stat-value" style="color:var(--text-accent);" id="dashTotalSolved">0</div>
+            <div class="stat-label">Problems Solved</div>
+            <div class="stat-change">↑ 3 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color:var(--color-info);">24</div>
+            <div class="stat-label">Articles Read</div>
+            <div class="stat-change">↑ 5 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color:var(--color-warning);">12</div>
+            <div class="stat-label">Day Streak</div>
+            <div class="stat-change">Personal best: 18</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color:var(--brand-accent);">85%</div>
+            <div class="stat-label">Completion Rate</div>
+            <div class="stat-change">↑ 2% from last month</div>
+          </div>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="heatmap-container">
+          <h4 style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--space-sm); color:var(--text-secondary);">Activity Heatmap</h4>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <div style="background:var(--bg-tertiary);"></div>
+            <div style="background:rgba(47,141,70,0.15);"></div>
+            <div style="background:rgba(47,141,70,0.3);"></div>
+            <div style="background:rgba(47,141,70,0.6);"></div>
+            <div style="background:var(--brand-primary);"></div>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container dash-content">
+      <div class="dash-grid">
+        <!-- Progress Card -->
+        <div class="dash-card">
+          <h3>📊 Problem Progress</h3>
+          <div class="donut-chart">
+            <svg viewBox="0 0 36 36">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--bg-tertiary)" stroke-width="3"/>
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--brand-primary)" stroke-width="3" stroke-dasharray="27, 100" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center">
+              <span class="big" id="donutPercent">27%</span>
+              <span class="small">Complete</span>
+            </div>
+          </div>
+          <div class="difficulty-row">
+            <div class="label"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-easy);display:inline-block;"></span> Easy</div>
+            <div class="count"><span id="dashEasy">0</span> / 4</div>
+          </div>
+          <div class="difficulty-row">
+            <div class="label"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-medium);display:inline-block;"></span> Medium</div>
+            <div class="count"><span id="dashMedium">0</span> / 8</div>
+          </div>
+          <div class="difficulty-row">
+            <div class="label"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-hard);display:inline-block;"></span> Hard</div>
+            <div class="count"><span id="dashHard">0</span> / 3</div>
+          </div>
+
+          <div style="margin-top:var(--space-lg);">
+            <div style="display:flex; justify-content:space-between; font-size:var(--text-xs); color:var(--text-tertiary); margin-bottom:6px;">
+              <span>Overall Progress</span>
+              <span>27%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progressFill" style="width:0%; background:linear-gradient(90deg, var(--brand-primary), var(--brand-accent));"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="dash-card">
+          <h3>🕐 Recent Activity</h3>
+          <div id="recentActivity">
+            <!-- Rendered by JS -->
+          </div>
+          <div style="margin-top:var(--space-xl); text-align:center;">
+            <a href="practice.html" class="btn btn-primary btn-sm">Continue Practicing →</a>
+          </div>
+        </div>
+
+        <!-- Topic Progress -->
+        <div class="dash-card">
+          <h3>📚 Topic Progress</h3>
+          <div>
+            <div style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:var(--text-sm); margin-bottom:6px;">
+                <span>Arrays</span><span style="color:var(--text-tertiary);">75%</span>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:75%; background:var(--color-easy);"></div></div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:var(--text-sm); margin-bottom:6px;">
+                <span>Linked Lists</span><span style="color:var(--text-tertiary);">60%</span>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:60%; background:var(--color-easy);"></div></div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:var(--text-sm); margin-bottom:6px;">
+                <span>Trees</span><span style="color:var(--text-tertiary);">40%</span>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:40%; background:var(--color-medium);"></div></div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:var(--text-sm); margin-bottom:6px;">
+                <span>Dynamic Programming</span><span style="color:var(--text-tertiary);">15%</span>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:15%; background:var(--color-hard);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:var(--text-sm); margin-bottom:6px;">
+                <span>Graphs</span><span style="color:var(--text-tertiary);">25%</span>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:25%; background:var(--color-medium);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookmarks -->
+        <div class="dash-card">
+          <h3>🔖 Bookmarked Articles</h3>
+          <div>
+            <a href="article.html?id=1" style="display:block; padding:12px 0; border-bottom:1px solid var(--border-color);">
+              <div style="color:var(--text-primary); font-weight:500; font-size:var(--text-sm);">Understanding Time Complexity</div>
+              <div style="font-size:12px; color:var(--text-tertiary); margin-top:4px;">Algorithms · 8 min read</div>
+            </a>
+            <a href="article.html?id=3" style="display:block; padding:12px 0; border-bottom:1px solid var(--border-color);">
+              <div style="color:var(--text-primary); font-weight:500; font-size:var(--text-sm);">Dynamic Programming: From Recursion to Tabulation</div>
+              <div style="font-size:12px; color:var(--text-tertiary); margin-top:4px;">Algorithms · 15 min read</div>
+            </a>
+            <a href="article.html?id=4" style="display:block; padding:12px 0;">
+              <div style="color:var(--text-primary); font-weight:500; font-size:var(--text-sm);">System Design: URL Shortener</div>
+              <div style="font-size:12px; color:var(--text-tertiary); margin-top:4px;">System Design · 20 min read</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 Inspira. All rights reserved.</span>
+        <span>Built with 💚 by Akash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

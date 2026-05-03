@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article — Inspira</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .article-layout { display: grid; grid-template-columns: 1fr 260px; gap: 0; min-height: calc(100vh - 64px); padding-top: 64px; }
+    .article-main { padding: var(--space-2xl) var(--space-3xl); max-width: 860px; }
+    .article-main h1 { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 800; line-height: 1.2; }
+    .article-main h2 { font-size: var(--text-2xl); font-weight: 700; margin-top: var(--space-2xl); margin-bottom: var(--space-md); color: var(--text-accent); }
+    .article-main p { color: var(--text-secondary); line-height: 1.8; margin-bottom: var(--space-md); }
+    .article-toc { position: sticky; top: 64px; height: calc(100vh - 64px); padding: var(--space-xl); border-left: 1px solid var(--border-color); background: var(--bg-secondary); overflow-y: auto; }
+    .article-toc h4 { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 1px; color: var(--text-tertiary); margin-bottom: var(--space-md); }
+    @media (max-width: 1024px) { .article-layout { grid-template-columns: 1fr; } .article-toc { display: none; } .article-main { padding: var(--space-xl); } }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo"><div class="logo-icon">I</div><span>Inspira</span></a>
+      <div class="navbar-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="articles.html" class="active">Articles</a>
+        <a href="practice.html">Practice</a>
+        <a href="editor.html">Compiler</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="article-layout">
+    <main class="article-main" id="articleContent">
+      <!-- Rendered by JS -->
+    </main>
+    <aside class="article-toc">
+      <h4>On This Page</h4>
+      <div id="tocList"></div>
+      <div class="ad-slot" style="margin-top:var(--space-xl); min-height:250px;">📢 Sidebar Ad</div>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
